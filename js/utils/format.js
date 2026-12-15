@@ -19,3 +19,11 @@ export function ago(dateStr) {
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+// Arabic plural for "car": سيارة واحدة / سيارتان / 3 سيارات / 11 سيارة
+export function cars(n) {
+  if (n === 1) return 'سيارة واحدة';
+  if (n === 2) return 'سيارتان';
+  if (n >= 3 && n <= 10) return `${n} سيارات`;
+  return `${nf.format(n)} سيارة`;
+}

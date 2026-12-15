@@ -35,19 +35,28 @@ js/
 
 ## Problems fixed
 
-| # | Phase 1 problem | Severity | Fix in the redesign | Status |
+| # | Phase 1 problem | Sev. | Fix in the redesign | Where |
 |---|---|---|---|---|
-| 1 | Search fails silently | 4 | Loading state, results, or a clear "no results" message with suggestions | ⏳ |
-| 2 | Free-text car make lets typos in | 3 | Make & model picked from a list; search matches common misspellings | ⏳ |
-| 3 | Cards hide year, mileage and city | 3 | Every card shows year · mileage · city | ⏳ |
-| 4 | No location or description on listings | 3 | City and description required when posting, shown on the listing | ⏳ |
-| 5 | Sign-up keyboard can't be closed | 3 | "Done" button above the keyboard + tap outside to close | ⏳ |
-| 6 | Fields lose their labels | 2 | Labels stay visible above every field | ⏳ |
-| 7 | Login link looks like plain text | 2 | Styled as a real link, right after "لديك حساب؟" | ⏳ |
-| 8 | Wrong and repeated listing fields | 2 | Model shows the model; year shown once | ⏳ |
-| 9 | Unlabeled icons | 2 | Every icon has a text label | ✅ shell |
-| 10 | Cart icon opens order history | 2 | Receipt icon labelled «طلباتي» | ✅ shell |
-| 11 | Mixed language and units | 1 | Arabic everywhere; one number format (263,000 كم) | ✅ shell |
-| 12 | Dead-end empty order history | 1 | Empty state explains and links to browsing | ⏳ |
-| 13 | Status bar overlaps content | 1 | Safe-area padding on top and bottom bars | ✅ shell |
-| 14 | Inconsistent Arabic spelling | 1 | One wording list, proofread | ⏳ |
+| 1 | Search fails silently | 4 | Loading skeleton, then results or a clear "no results" message with suggestions | `screens/search.js` |
+| 2 | Free-text car make lets typos in | 3 | Make & model picked from a list when posting; search corrects «تيوتا» → «تويوتا» and says so | `screens/sell.js`, `utils/search.js` |
+| 3 | Cards hide year, mileage and city | 3 | Every card shows year · mileage · city, seller type and photo count | `components/carCard.js` |
+| 4 | No location or description | 3 | City and description (20+ characters) required when posting; shown on the listing | `screens/sell.js`, `screens/car.js` |
+| 5 | Keyboard can't be closed | 3 | «تم» bar above the keyboard + tap outside to close | `app.js` |
+| 6 | Fields lose their labels | 2 | Labels always visible above fields, with hints and inline errors | `screens/account.js`, `screens/sell.js` |
+| 7 | Login link looks like plain text | 2 | Red underlined link right after «لديك حساب؟», plus a tab switcher | `screens/account.js` |
+| 8 | Wrong and repeated listing fields | 2 | «الموديل» shows the model; year shown once in the title and once in specs | `screens/car.js` |
+| 9 | Unlabeled icons | 2 | Every icon has a text label (tabs, top bar, chips, badges) | everywhere |
+| 10 | Cart icon opens order history | 2 | Receipt icon labelled «طلباتي» | `app.js` |
+| 11 | Mixed language and units | 1 | Arabic everywhere; one number format (263,000 كم · 18,000 د.ل) | `utils/format.js` |
+| 12 | Dead-end empty order history | 1 | Empty state explains the page and links to browsing; contacts appear there | `screens/orders.js` |
+| 13 | Status bar overlaps content | 1 | Safe-area padding on top and bottom bars | `css/base.css` |
+| 14 | Inconsistent Arabic spelling | 1 | One consistent wording across all screens | everywhere |
+| + | Shneiderman "Enable shortcuts" (not met in Phase 1) | | Recent searches and quick make chips | `screens/search.js`, `screens/home.js` |
+
+## Try these in the demo
+
+- Search **تيوتا** (misspelled) → the app shows Toyota results and tells you it corrected it
+- Search **بورش** → clear "no results" page with suggestions
+- Sign up with a wrong phone number → inline error; type **91 234 5678** → ✓; the code is **1234**
+- Post a car with empty fields → every missing field is marked; the live preview shows the final card
+- Call or message a seller → the car appears in «طلباتي»

@@ -1,3 +1,5 @@
+import { state } from '../state.js';
+
 // Sample listings (no backend). Every listing has the fields buyers need to decide:
 // year, mileage, city, condition description (fix for problems #3 and #4).
 export const CARS = [
@@ -59,4 +61,6 @@ export const CARS = [
   },
 ];
 
-export const carById = (id) => CARS.find((c) => c.id === Number(id));
+// Sample cars + cars the user posted in this browser
+export const allCars = () => [...state.myCars(), ...CARS];
+export const carById = (id) => allCars().find((c) => c.id === Number(id));
