@@ -7,28 +7,49 @@ A frontend-only prototype of the Kasapp car marketplace that fixes the 14 usabil
 
 > Student concept for a university course. Not affiliated with Kasapp.
 
+## Two pages
+
+| Page | What it is |
+|---|---|
+| `index.html` | **The presentation.** The landing page GitHub Pages opens first. It is the start of our talk: introduction → Phase 1 recap → "What we did" (one before/after card per problem) → closing. |
+| `app.html` | **The app.** The working Kasapp redesign. Every "Try it" button on the presentation deep-links into it, e.g. `app.html#/search?q=تيوتا`. |
+
+### Presenting
+
+- <kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd> <kbd>PageDown</kbd>: next (a presenter clicker works too). In the long "What we did" section it pages through the cards before moving on.
+- <kbd>←</kbd> <kbd>↑</kbd> <kbd>PageUp</kbd>: previous · <kbd>F</kbd>: fullscreen
+- The progress bar at the top and the dots on the right show where you are; the dots are clickable.
+- **Try it** opens that screen of the app in a phone on top of the slide (<kbd>Esc</kbd> closes it). Ctrl/Cmd-click opens it in a new tab instead.
+- The phone in the introduction is the live app: you can scroll and tap it. After clicking inside it, click anywhere on the page so the arrow keys move the slides again.
+- **Before screenshots (optional):** put the original app's screenshots in `assets/before/` as `1.png` … `14.png` (numbered like the problems). Each card shows its screenshot if the file exists and hides the slot if it doesn't.
+- Animations switch off when the computer has *Reduce motion* turned on.
+
 ## Run it
 
 It uses ES modules, so open it through a local server, not by double-clicking `index.html`:
 
 - **VS Code:** install the *Live Server* extension, right-click `index.html` → *Open with Live Server*
-- **Terminal:** `python -m http.server 8000`, then open http://localhost:8000
+- **Terminal:** `python -m http.server 8000`, then open http://localhost:8000 (the presentation) or http://localhost:8000/app.html (the app)
 
 On a laptop the app shows inside a phone frame. On a real phone it fills the screen.
 
 ## Project structure
 
 ```
-index.html              App shell (top bar, screen area, tab bar)
+index.html              Presentation landing page (opens first)
+app.html                App shell (top bar, screen area, tab bar)
+assets/before/          Optional screenshots of the original app (1.png … 14.png)
 css/
   tokens.css            Design tokens: colors, type, spacing, radius (one source of truth)
   base.css              Reset, layout, phone frame on desktop, safe areas
   components.css        Buttons, fields, cards, chips, empty states, toast
   screens.css           Styles for individual screens
+  landing.css           Presentation page (dark theme, built on tokens.css)
 js/
   app.js                Entry point: renders the shell and switches screens
+  landing.js            Presentation page: fix cards, filters, presenter keys, animations
   router.js             Hash router (#/home, #/car/3, #/search?q=...)
-  data/                 Sample data: cars, makes & models, cities
+  data/                 Sample data: cars, makes & models, cities; fixes.js = the 14 fixes for the presentation
   utils/                Icons, number formatting, car illustrations
   screens/              One file per screen
 ```

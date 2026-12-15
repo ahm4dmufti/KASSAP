@@ -1,37 +1,162 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#D81E3A">
-  <title>كسّاب · Kasapp Redesign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12151C">
+  <meta name="description" content="HCI Project Phase 2: a usability redesign of Kasapp, Libya's car marketplace app.">
+  <title>Kasapp, redesigned · HCI Project Phase 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <!-- Desktop: project info beside the phone. Hidden on real phones. -->
-  <aside class="stage-info" dir="ltr">
-    <p class="stage-eyebrow">HCI Project · Phase 2</p>
-    <h1>Kasapp, redesigned</h1>
-    <p>A frontend prototype that fixes the 14 usability problems from our evaluation.</p>
-    <p class="stage-names">Ahmad El Mufti · Aya Abuoud<br>Libyan International University</p>
-    <p class="stage-note">Student concept, not affiliated with Kasapp. No backend: all data is sample data.</p>
-  </aside>
+  <a class="skip" href="#fixes">Skip to the fixes</a>
 
-  <div class="device">
-    <div class="device-notch" aria-hidden="true"></div>
-    <div id="app" class="app">
-      <header class="topbar" id="topbar"></header>
-      <main class="view" id="view" tabindex="-1"></main>
-      <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي"></nav>
+  <!-- Presenter chrome: progress bar + section dots -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <nav class="dots" aria-label="Sections">
+    <button type="button" data-target="intro" aria-label="1. Introduction"></button>
+    <button type="button" data-target="recap" aria-label="2. Phase 1 recap"></button>
+    <button type="button" data-target="fixes" aria-label="3. What we did"></button>
+    <button type="button" data-target="closing" aria-label="4. Closing"></button>
+  </nav>
+
+  <main>
+    <!-- 1 · Introduction -->
+    <section class="slide hero" id="intro" aria-labelledby="introTitle">
+      <div class="hero-text">
+        <p class="eyebrow reveal">HCI Project · Phase 2</p>
+        <h1 id="introTitle" class="hero-title" data-split>Kasapp, redesigned</h1>
+        <p class="hero-sub reveal" style="--d: .55s">We evaluated Libya's car marketplace app, found 14 usability problems, and rebuilt its interface to fix them.</p>
+
+        <div class="hero-actions reveal" style="--d: .7s">
+          <a class="btn btn-primary" href="#recap" data-next>See what we did <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="app.html">Open the app</a>
+        </div>
+
+        <dl class="credits reveal" style="--d: .85s">
+          <div>
+            <dt>Team</dt>
+            <dd>Ahmad Ibrahim El Mufti <span class="id">ID 4866</span> <span class="sep" aria-hidden="true">·</span> Aya Khaled Abuoud <span class="id">ID 4834</span></dd>
+          </div>
+          <div>
+            <dt>Instructor</dt>
+            <dd>Dr. Esra Alkharraz</dd>
+          </div>
+          <div>
+            <dt>University</dt>
+            <dd>Libyan International University · Faculty of Engineering and Technology · Software Engineering</dd>
+          </div>
+        </dl>
+
+        <p class="note reveal" style="--d: 1s">Student concept, not affiliated with Kasapp.</p>
+      </div>
+
+      <div class="hero-phone reveal" style="--d: .4s">
+        <div class="phone float" id="phone">
+          <div class="phone-inner">
+            <div class="phone-status" aria-hidden="true">
+              <span>9:41</span><span class="island"></span><span class="status-icons">●●● ▮</span>
+            </div>
+            <iframe src="app.html#/home" title="The redesigned Kasapp app, live" width="390" height="800" loading="eager"></iframe>
+          </div>
+        </div>
+        <p class="phone-caption">Live app — scroll and tap inside the phone</p>
+      </div>
+    </section>
+
+    <!-- 2 · Phase 1 recap -->
+    <section class="slide recap" id="recap" aria-labelledby="recapTitle">
+      <header class="slide-head">
+        <p class="eyebrow">Phase 1 · Recap</p>
+        <h2 id="recapTitle">How we evaluated Kasapp</h2>
+        <p class="lead">We walked through every screen of the original app and judged it with three frameworks.</p>
+      </header>
+
+      <div class="frameworks">
+        <article class="fw-card inview">
+          <span class="fw-num" aria-hidden="true">01</span>
+          <h3>Norman's design principles</h3>
+          <p>Visibility, feedback, constraints, mapping, consistency, affordances and signifiers. Does the interface show what it can do, and what just happened?</p>
+        </article>
+        <article class="fw-card inview" style="--d: .1s">
+          <span class="fw-num" aria-hidden="true">02</span>
+          <h3>Shneiderman's eight golden rules</h3>
+          <p>Consistency, shortcuts, informative feedback, closure, error prevention, easy reversal, user control and low memory load.</p>
+        </article>
+        <article class="fw-card inview" style="--d: .2s">
+          <span class="fw-num" aria-hidden="true">03</span>
+          <h3>Nielsen's severity ratings</h3>
+          <p>Every problem rated from 0 (not a problem) to 4 (catastrophe), so we fixed the worst first.</p>
+        </article>
+      </div>
+
+      <h3 class="stats-title">What we found: <strong><span data-count="14">14</span> problems</strong></h3>
+      <ul class="stats" aria-label="Problems by severity">
+        <li class="stat sev-4 inview"><span class="stat-n" data-count="1">1</span><span class="stat-label">Catastrophe</span><span class="stat-sev">Severity 4</span></li>
+        <li class="stat sev-3 inview" style="--d: .08s"><span class="stat-n" data-count="4">4</span><span class="stat-label">Major</span><span class="stat-sev">Severity 3</span></li>
+        <li class="stat sev-2 inview" style="--d: .16s"><span class="stat-n" data-count="5">5</span><span class="stat-label">Minor</span><span class="stat-sev">Severity 2</span></li>
+        <li class="stat sev-1 inview" style="--d: .24s"><span class="stat-n" data-count="4">4</span><span class="stat-label">Cosmetic</span><span class="stat-sev">Severity 1</span></li>
+      </ul>
+    </section>
+
+    <!-- 3 · What we did -->
+    <section class="slide fixes" id="fixes" aria-labelledby="fixesTitle">
+      <header class="slide-head">
+        <p class="eyebrow">Phase 2 · The redesign</p>
+        <h2 id="fixesTitle">What we did</h2>
+        <p class="lead">One card per problem: what was wrong, how we fixed it, and the principle behind it. Press <strong>Try it</strong> to open that screen in the app.</p>
+      </header>
+
+      <div class="filters" role="group" aria-label="Filter by severity">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip-count">15</span></button>
+        <button type="button" class="chip" data-filter="4" aria-pressed="false">Severity 4 <span class="chip-count">1</span></button>
+        <button type="button" class="chip" data-filter="3" aria-pressed="false">3 <span class="chip-count">4</span></button>
+        <button type="button" class="chip" data-filter="2" aria-pressed="false">2 <span class="chip-count">5</span></button>
+        <button type="button" class="chip" data-filter="1" aria-pressed="false">1 <span class="chip-count">4</span></button>
+      </div>
+      <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+
+      <ol class="fix-grid" id="fixGrid"></ol>
+    </section>
+
+    <!-- 4 · Closing -->
+    <section class="slide closing" id="closing" aria-labelledby="closingTitle">
+      <p class="eyebrow">Result</p>
+      <h2 id="closingTitle" class="closing-title">From <span class="big-num">14</span> problems to <span class="big-num zero" data-countdown="14">0</span></h2>
+      <p class="lead">Every problem from Phase 1 has a fix you can try in the app.</p>
+      <div class="closing-actions">
+        <a class="btn btn-primary btn-lg" href="app.html">Open the app</a>
+        <a class="btn btn-ghost btn-lg" href="#intro" data-top>Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <p class="keys-hint"><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>↑</kbd> previous · <kbd>F</kbd> fullscreen</p>
+      <p class="note">Ahmad Ibrahim El Mufti · Aya Khaled Abuoud · Libyan International University<br>Student concept, not affiliated with Kasapp.</p>
+    </section>
+  </main>
+
+  <!-- "Try it" opens the screen in a phone on top of the slide -->
+  <dialog class="try" id="tryDialog" aria-labelledby="tryTitle">
+    <div class="try-head">
+      <h2 id="tryTitle">Try it</h2>
+      <div class="try-actions">
+        <a class="btn btn-ghost btn-sm" id="tryOpen" href="app.html" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn-ghost btn-sm" id="tryClose">Close <span aria-hidden="true">✕</span></button>
+      </div>
     </div>
-  </div>
+    <div class="phone phone-dialog">
+      <div class="phone-inner">
+        <div class="phone-status" aria-hidden="true">
+          <span>9:41</span><span class="island"></span><span class="status-icons">●●● ▮</span>
+        </div>
+        <iframe id="tryFrame" title="The redesigned app at this screen" width="390" height="800"></iframe>
+      </div>
+    </div>
+  </dialog>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/landing.js"></script>
 </body>
 </html>
