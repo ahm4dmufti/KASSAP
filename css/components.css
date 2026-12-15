@@ -1,0 +1,155 @@
+/* Reusable building blocks. Screens only combine these. */
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-inline: var(--s4);
+  padding-bottom: var(--s3);
+  background: var(--red);
+  color: #fff;
+  flex: none;
+  z-index: 10;
+}
+.topbar-title { font-size: var(--fs-lg); font-weight: 600; flex: 1; }
+.wordmark { display: flex; align-items: baseline; gap: 6px; font-weight: 700; font-size: 22px; letter-spacing: -.3px; }
+.wordmark small { font-size: 13px; font-weight: 500; opacity: .85; }
+.topbar-actions { display: flex; gap: var(--s1); }
+
+/* Icon button with a visible text label underneath: signifier, not a mystery icon */
+.icon-btn {
+  min-width: var(--tap); min-height: var(--tap);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: 11px; font-weight: 500;
+  text-decoration: none;
+  transition: background var(--fast);
+}
+.icon-btn:active { background: rgba(255, 255, 255, .15); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ---------- Bottom tab bar: icon + label on every tab ---------- */
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s1);
+  flex: none;
+  z-index: 10;
+}
+.tab {
+  min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--muted);
+  font-size: var(--fs-xs); font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--fast);
+}
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--red); font-weight: 600; }
+.tab[aria-current="page"]::before {
+  content: ''; position: absolute; top: -4px; width: 28px; height: 3px;
+  border-radius: 0 0 3px 3px; background: var(--red);
+}
+.tab-sell svg { width: 30px; height: 30px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: var(--tap);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  padding: 0 var(--s5);
+  border-radius: var(--radius);
+  font-weight: 600; font-size: var(--fs-md);
+  transition: transform var(--fast), background var(--fast), box-shadow var(--fast);
+}
+.btn:active { transform: scale(.98); }
+.btn svg { width: 20px; height: 20px; }
+.btn-primary { background: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(216, 30, 58, .25); }
+.btn-primary:active { background: var(--red-600); }
+.btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+.btn-call { background: var(--green); color: #fff; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .45; box-shadow: none; cursor: not-allowed; }
+
+/* Links that LOOK like links (fix for the grey "تسجيل الدخول") */
+.link { color: var(--red); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Form fields: the label always stays visible ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+.field-label .req { color: var(--red); }
+.field-hint { font-size: var(--fs-xs); color: var(--muted); }
+.field-error { font-size: var(--fs-xs); color: var(--red-600); font-weight: 500; display: none; }
+.field.has-error .field-error { display: block; }
+.input, .select, .textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-md);
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+.textarea { padding: var(--s3) var(--s4); min-height: 110px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-50); }
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-50); }
+.field.is-valid .input { border-color: var(--green); }
+.input-group { display: flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.input-group .input { border: 0; border-radius: 0; }
+.input-group .addon { display: flex; align-items: center; padding: 0 var(--s3); background: var(--surface-2); color: var(--ink-2); font-weight: 600; border-inline-end: 1.5px solid var(--line); direction: ltr; }
+
+/* ---------- Cards ---------- */
+.card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+
+/* ---------- Chips & badges: icon + text, never icon alone ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 var(--s3);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2);
+  white-space: nowrap;
+}
+.chip svg { width: 16px; height: 16px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 600; }
+.badge svg { width: 14px; height: 14px; }
+.badge-verified { background: var(--green-50); color: var(--green); }
+.badge-dealer { background: var(--blue-50); color: var(--blue); }
+
+/* ---------- Section header ---------- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; padding: var(--s5) var(--s4) var(--s3); }
+.section-head h2 { font-size: var(--fs-lg); font-weight: 700; }
+
+/* ---------- Empty state: explains + offers a next step ---------- */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); padding: var(--s8) var(--s6); }
+.empty-icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--red-50); color: var(--red); }
+.empty-icon svg { width: 34px; height: 34px; }
+.empty h2 { font-size: var(--fs-xl); }
+.empty p { color: var(--muted); max-width: 280px; }
+
+/* ---------- Loading skeleton ---------- */
+.skeleton { background: linear-gradient(90deg, #ECE8E2 25%, #F5F2EE 50%, #ECE8E2 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 96px; transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: var(--s3) var(--s5); border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); font-weight: 500; opacity: 0; pointer-events: none;
+  transition: opacity var(--med), transform var(--med) var(--ease); z-index: 50; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Screen enter animation ---------- */
+.screen { animation: screenIn .35s var(--ease) both; }
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Placeholder used while a screen is not built yet */
+.todo { padding: var(--s8) var(--s6); text-align: center; color: var(--muted); }
+.todo strong { display: block; color: var(--ink); font-size: var(--fs-xl); margin-bottom: var(--s2); }

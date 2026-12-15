@@ -1,0 +1,54 @@
+/* Design tokens: every color, size and radius in the app comes from here.
+   One source of truth = consistency (Norman: consistency, Shneiderman rule 1). */
+:root {
+  /* Brand */
+  --red: #D81E3A;
+  --red-600: #B3152D;
+  --red-50: #FDECEF;
+
+  /* Ink & surfaces */
+  --ink: #151922;
+  --ink-2: #3B4250;
+  --muted: #6B7280;
+  --line: #E7E2DB;
+  --bg: #F6F4F0;
+  --surface: #FFFFFF;
+  --surface-2: #FBFAF8;
+
+  /* Feedback colors (always paired with text or an icon, never color alone) */
+  --green: #1E7F52;
+  --green-50: #E6F4EC;
+  --amber: #9A6408;
+  --amber-50: #FDF3DC;
+  --blue: #2457C5;
+  --blue-50: #E8EFFD;
+
+  /* Type */
+  --font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  /* Spacing (4px grid) */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 16px rgba(21, 25, 34, .07);
+  --shadow-lg: 0 12px 32px rgba(21, 25, 34, .14);
+
+  /* Minimum touch target (Apple/Google guideline: 44–48px) */
+  --tap: 48px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --fast: .15s;
+  --med: .3s;
+}
